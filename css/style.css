@@ -2,19 +2,22 @@
    Custom CSS Styles */
 
 :root {
-    --primary-color: #0d6efd;
-    --secondary-color: #6c757d;
-    --success-color: #198754;
-    --danger-color: #dc3545;
-    --warning-color: #ffc107;
-    --info-color: #0dcaf0;
+    --primary-color: #5e72e4;
+    --secondary-color: #8392ab;
+    --success-color: #2dce89;
+    --danger-color: #f5365c;
+    --warning-color: #fb6340;
+    --info-color: #11cdef;
     --light-color: #f8f9fa;
-    --dark-color: #212529;
+    --dark-color: #344767;
+    --surface-color: #ffffff;
+    --shadow-soft: 0 20px 27px 0 rgba(0, 0, 0, 0.05);
+    --radius-lg: 1rem;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f5f5f5;
+    font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f6f9fc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -22,36 +25,44 @@ body {
 
 /* Navigation */
 .navbar {
-    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    box-shadow: var(--shadow-soft);
+    border-radius: 0.75rem;
+    margin: 0.75rem 1rem 0;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
 }
 
 .navbar-brand {
-    font-weight: 600;
-    font-size: 1.25rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--dark-color);
 }
 
 /* Cards */
 .card {
     border: none;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,.08);
-    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: var(--surface-color);
 }
 
 .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,.12);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 27px 0 rgba(0, 0, 0, 0.08);
 }
 
 .card-header {
-    background-color: #fff;
-    border-bottom: 1px solid #e9ecef;
-    font-weight: 600;
+    background-color: transparent;
+    border-bottom: 1px solid #edf1f7;
+    font-weight: 700;
+    color: var(--dark-color);
 }
 
 /* Statistics Cards */
 .card.text-white {
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
 }
 
 .card.text-white .card-body {
@@ -64,42 +75,52 @@ body {
 
 /* Tables */
 .table {
-    background-color: #fff;
-    border-radius: 8px;
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
     overflow: hidden;
 }
 
 .table thead {
-    background-color: #f8f9fa;
+    background-color: #f8f9fc;
 }
 
 .table-hover tbody tr:hover {
-    background-color: #f8f9fa;
+    background-color: #f0f4ff;
 }
 
 /* Buttons */
 .btn {
-    border-radius: 6px;
-    padding: 0.5rem 1rem;
-    font-weight: 500;
+    border-radius: 0.75rem;
+    padding: 0.6rem 1.1rem;
+    font-weight: 600;
     transition: all 0.2s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5563d9 0%, #7550d4 100%);
+    box-shadow: 0 10px 20px rgba(94, 114, 228, 0.35);
 }
 
 .btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(0,0,0,.15);
+    box-shadow: 0 6px 12px rgba(0,0,0,.12);
 }
 
 /* Forms */
 .form-control, .form-select {
-    border-radius: 6px;
-    border: 1px solid #ced4da;
-    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e9ecef;
+    padding: 0.55rem 0.85rem;
 }
 
 .form-control:focus, .form-select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    border-color: rgba(94, 114, 228, 0.6);
+    box-shadow: 0 3px 10px rgba(94, 114, 228, 0.25);
 }
 
 /* Badges */
@@ -110,8 +131,9 @@ body {
 
 /* Alerts */
 .alert {
-    border-radius: 6px;
+    border-radius: 0.75rem;
     border: none;
+    box-shadow: var(--shadow-soft);
 }
 
 /* Loading Spinner */
@@ -147,6 +169,24 @@ body {
 .expiring-soon {
     background-color: #f8d7da;
     border-left: 4px solid var(--danger-color);
+}
+
+/* Soft helpers */
+.soft-shadow {
+    box-shadow: var(--shadow-soft);
+}
+
+.soft-card {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    background: var(--surface-color);
+}
+
+.soft-hero {
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+    color: #fff;
+    box-shadow: 0 20px 27px 0 rgba(94, 114, 228, 0.35);
 }
 
 /* Responsive */
